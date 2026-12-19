@@ -489,6 +489,14 @@ typedef struct _rfbClient {
 
         /* flag to indicate wheter updateRect is managed by lib or user */
         rfbBool isUpdateRectManagedByLib;
+
+#ifdef LIBVNCSERVER_HAVE_LIBZ
+        /** ZRLE's zlib stream. A server keeps one stream per encoding, so
+         *  ZRLE can't share decompStream with the Zlib encoding: a server
+         *  that switches between the two would corrupt both. */
+        z_stream zrleStream;
+        rfbBool zrleStreamInited;
+#endif
 } rfbClient;
 
 /* cursor.c */
