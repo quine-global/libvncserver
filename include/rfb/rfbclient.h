@@ -529,6 +529,14 @@ typedef struct _rfbClient {
         /** Socket transport ops. Set via rfbClientSetSocketOps(); defaults
          *  to rfbDefaultSocketOps in rfbGetClient(). */
         const rfbSocketOps *sockOps;
+
+#ifdef LIBVNCSERVER_HAVE_LIBZ
+        /** ZRLE's zlib stream. A server keeps one stream per encoding, so
+         *  ZRLE can't share decompStream with the Zlib encoding: a server
+         *  that switches between the two would corrupt both. */
+        z_stream zrleStream;
+        rfbBool zrleStreamInited;
+#endif
 } rfbClient;
 
 /* cursor.c */

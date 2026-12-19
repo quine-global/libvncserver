@@ -741,6 +741,11 @@ if(WITH_LIBVNCCLIENT)
   list(APPEND SIMPLETESTS
     clientsockopstest
   )
+  if(ZLIB_FOUND)
+    list(APPEND SIMPLETESTS
+      clientzlibstreamstest
+    )
+  endif(ZLIB_FOUND)
 endif(WITH_LIBVNCCLIENT)
 
 
@@ -757,6 +762,9 @@ foreach(t ${SIMPLETESTS})
   set_target_properties(test_${t} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/test)
   target_link_libraries(test_${t} ${LIBVNCSERVER_LIBRARIES} ${ADDITIONAL_TEST_LIBS})
 endforeach(t ${SIMPLETESTS})
+if(TARGET test_clientzlibstreamstest)
+  target_link_libraries(test_clientzlibstreamstest ${ZLIB_LIBRARIES})
+endif()
 
 if(LIBVNCSERVER_WITH_WEBSOCKETS AND WITH_LIBVNCSERVER)
   add_executable(test_wstest
@@ -773,6 +781,9 @@ if(WITH_LIBVNCSERVER)
 endif(WITH_LIBVNCSERVER)
 if(WITH_LIBVNCCLIENT)
   add_test(NAME clientsockops COMMAND test_clientsockopstest)
+  if(ZLIB_FOUND)
+    add_test(NAME clientzlibstreams COMMAND test_clientzlibstreamstest)
+  endif(ZLIB_FOUND)
 endif(WITH_LIBVNCCLIENT)
 if(UNIX)
   if(WITH_LIBVNCSERVER)
